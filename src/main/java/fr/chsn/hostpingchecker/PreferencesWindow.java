@@ -3,6 +3,8 @@ package fr.chsn.hostpingchecker;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author Romain Neil
@@ -27,19 +29,18 @@ public class PreferencesWindow extends JFrame {
 	public PreferencesWindow(MainWindow parent) {
 
 		ActionListener savePreferences = e -> {
-			//TODO: try to make this functionnal with array of parameter
-			parent.getPrefManager()
-				.setString("smtp_addr", smtpAddress.getText())
-				.setString("smtp_username", smtpUsername.getText())
-				.setString("smtp_sender", sender.getText())
-				.setString("smtp_dest", dest.getText())
-				.setInt("smtp_port", Integer.parseInt(spinnerPort.getValue().toString()))
-				.setBool("smtp_use_ssl", boxSSLEnabled.isSelected())
-				.setInt("interval", Integer.parseInt(spinnerInterval.getValue().toString()))
-				.setBool("enableMailSending", boxEnableSendMail.isSelected())
-				.setBool("enableWOL", boxEnableWOL.isSelected());
-
-			parent.getPrefManager().setString("smtp_pass", new String(smtpPass.getPassword()));
+			Map<String, Object> parameters = new HashMap<>();
+			parameters.put("smtp_addr", smtpAddress.getText());
+			parameters.put("smtp_username", smtpUsername.getText());
+			parameters.put("smtp_pass", new String(smtpPass.getPassword()));
+			parameters.put("smtp_sender", sender.getText());
+			parameters.put("smtp_dest", dest.getText());
+			parameters.put("smtp_port", Integer.parseInt(spinnerPort.getValue().toString()));
+			parameters.put("smtp_use_ssl", boxSSLEnabled.isSelected());
+			parameters.put("interval", Integer.parseInt(spinnerInterval.getValue().toString()));
+			parameters.put("enableMailSending", boxEnableSendMail.isSelected());
+			parameters.put("enableWOL", boxEnableWOL.isSelected());
+			parent.getPrefManager().set(parameters);
 
 			parent.loadPreferences();
 
